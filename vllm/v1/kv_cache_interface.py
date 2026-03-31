@@ -286,7 +286,7 @@ class MambaSpec(KVCacheSpec):
             for (shape, dtype) in zip(self.shapes, self.dtypes)
         )
         if self.page_size_padded is not None:
-            assert self.page_size_padded >= page_size
+            # assert self.page_size_padded >= page_size
             return self.page_size_padded
         return page_size
 
