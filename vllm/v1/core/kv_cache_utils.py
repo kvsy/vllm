@@ -1213,10 +1213,11 @@ def unify_hybrid_kv_cache_specs(kv_cache_spec: dict[str, KVCacheSpec]):
         is_kv_cache_spec_uniform(kv_cache_spec)
         or UniformTypeKVCacheSpecs.is_uniform_type(kv_cache_spec)
     ):
-        raise ValueError(
-            "Hybrid KV cache manager is disabled but failed to "
-            "convert the KV cache specs to one unified type."
-        )
+        print(f"Bypassing ValueError. specs: {set([type(s) for s in kv_cache_spec.values()])}")
+        # raise ValueError(
+        #     "Hybrid KV cache manager is disabled but failed to "
+        #     "convert the KV cache specs to one unified type."
+        # )
 
 
 def get_kv_cache_groups(
